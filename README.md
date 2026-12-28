@@ -3,6 +3,11 @@
 This plugin adds an FTP upload task to your project to easily deploy static content to ftp servers. This plugin is a
 result while expermenting with kotlin js / compose web.
 
+## Requirements
+
+- **Java 17** or newer (compiled to Java 17 bytecode / class file version `61.0`; compatible with Java 17, 21, and newer runtimes)
+- **Gradle** 9.x (built and tested with Gradle 9.9.4)
+
 ## Usage
 
 [![gradlePluginPortal](https://img.shields.io/maven-metadata/v/https/plugins.gradle.org/m2/de/nilsdruyen/gradle-ftp-upload-plugin/maven-metadata.xml.svg?label=gradlePluginPortal)](https://plugins.gradle.org/plugin/de.nilsdruyen.gradle-ftp-upload-plugin)
@@ -17,7 +22,7 @@ The plugin is available from the GradlePluginPortal.
 ```kotlin
 // app build.gradle.kts
 plugins {
-  id("de.nilsdruyen.gradle-ftp-upload-plugin") version "0.5.1"
+  id("de.nilsdruyen.gradle-ftp-upload-plugin") version "1.0.0"
 }
 ```
 
@@ -29,7 +34,7 @@ plugins {
 ```groovy
 // app build.gradle
 plugins {
-  id 'de.nilsdruyen.gradle-ftp-upload-plugin' version '0.5.1'
+  id 'de.nilsdruyen.gradle-ftp-upload-plugin' version '1.0.0'
 }
 ```
 
@@ -113,6 +118,81 @@ ftpUploadExtension {
 }
 ```
 </details>
+
+### Multi-Server Configuration
+
+To upload to multiple servers in parallel, configure `remoteHosts` inside the extension. Top-level properties (`port`,
+`username`, `password`, `sourceDir`, `targetDir`, `clearDirectoryBeforeUpload`) act as shared defaults and can be
+overridden per host. If a top-level `host` is also set, it is included alongside `remoteHosts` when running
+`uploadFilesToFtp` or `clearTargetDirectory`.
+
+Set `parallel = false` to execute transfers sequentially (defaults to `true`).
+
+<details open>
+  <summary>Kotlin</summary>
+
+```kotlin
+import de.nilsdruyen.gradle.ftp.UploadExtension
+
+configure<UploadExtension> {
+  sourceDir = "${project.layout.buildDirectory.get().asFile}/distributions"
+  targetDir = "/folder/"
+  clearDirectoryBeforeUpload = true
+  parallel = true
+
+  remoteHosts {
+    create("serverA") {
+      host = "a.example.com"
+      username = "userA"
+      password = "secretA"
+    }
+    create("eu-west-1") {
+      host = "b.example.com"
+      port = 2222
+      username = "userB"
+      password = "secretB"
+      targetDir = "/mirror/"
+      clearDirectoryBeforeUpload = false
+    }
+  }
+}
+```
+</details>
+
+<details>
+  <summary>Groovy</summary>
+
+```groovy
+ftpUploadExtension {
+  sourceDir = "${project.layout.buildDirectory.get().asFile}/distributions"
+  targetDir = "/folder/"
+  clearDirectoryBeforeUpload = true
+  parallel = true
+
+  remoteHosts {
+    serverA {
+      host = "a.example.com"
+      username = "userA"
+      password = "secretA"
+    }
+    'eu-west-1' {
+      host = "b.example.com"
+      port = 2222
+      username = "userB"
+      password = "secretB"
+      targetDir = "/mirror/"
+      clearDirectoryBeforeUpload = false
+    }
+  }
+}
+```
+</details>
+
+For each entry in `remoteHosts`, the plugin also registers dedicated tasks using a PascalCase suffix derived from the
+host name (non-alphanumeric separators are removed and each segment is capitalized):
+
+- `uploadFilesToFtpServerA` / `clearTargetDirectoryServerA`
+- `uploadFilesToFtpEuWest1` / `clearTargetDirectoryEuWest1`
 
 ## License
 
