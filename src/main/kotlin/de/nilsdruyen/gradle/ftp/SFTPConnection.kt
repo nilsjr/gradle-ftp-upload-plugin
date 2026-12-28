@@ -19,7 +19,7 @@ class SFTPConnection(
         try {
             ssh.loadKnownHosts()
         } catch (_: IOException) {
-            // No local known_hosts file available; rely on the configured host key verifier.
+            /* no local known_hosts file */
         }
         ssh.addHostKeyVerifier(PromiscuousVerifier())
         ssh.connect(host, port)

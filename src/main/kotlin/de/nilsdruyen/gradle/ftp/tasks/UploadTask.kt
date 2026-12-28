@@ -26,7 +26,7 @@ abstract class UploadTask : DefaultTask() {
 
     @TaskAction
     fun run() {
-        println("\uD83D\uDE80 Welcome bro, you're using upload plugin v0.5.0")
+        println("\uD83D\uDE80 Welcome bro, you're using upload plugin v0.5.1")
         val ext = taskExtension.get()
         val targets = ext.resolveTargets(targetHostName.orNull)
         executeOnTargets(targets, ext.parallel) { target ->
