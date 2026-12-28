@@ -3,6 +3,11 @@
 This plugin adds an FTP upload task to your project to easily deploy static content to ftp servers. This plugin is a
 result while expermenting with kotlin js / compose web.
 
+## Requirements
+
+- **Java 17** or newer (compiled to Java 17 bytecode / class file version `61.0`; compatible with Java 17, 21, and newer runtimes)
+- **Gradle** 9.x (built and tested with Gradle 9.9.4)
+
 ## Usage
 
 [![gradlePluginPortal](https://img.shields.io/maven-metadata/v/https/plugins.gradle.org/m2/de/nilsdruyen/gradle-ftp-upload-plugin/maven-metadata.xml.svg?label=gradlePluginPortal)](https://plugins.gradle.org/plugin/de.nilsdruyen.gradle-ftp-upload-plugin)
