@@ -6,6 +6,7 @@ gradleVersions = "0.67.0"
 hierynomusssh = "0.50.0"
 junit = "6.1.3"
 kotlin = "2.5.0"
+sshdSftp = "2.20.1"
 
 [libraries]
 assertk = { module = "com.willowtreeapps.assertk:assertk-jvm", version.ref = "assertk" }
@@ -15,6 +16,7 @@ junit-api = { module = "org.junit.jupiter:junit-jupiter-api" }
 junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
 junit-engine = { module = "org.junit.jupiter:junit-jupiter-engine" }
 junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+sshd-sftp = { module = "org.apache.sshd:sshd-sftp", version.ref = "sshdSftp" }
 
 [plugins]
 gradle-publish = { id = "com.gradle.plugin-publish", version.ref = "gradlePublish" }

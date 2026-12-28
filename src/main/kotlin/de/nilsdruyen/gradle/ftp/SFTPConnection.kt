@@ -3,6 +3,7 @@ package de.nilsdruyen.gradle.ftp
 import net.schmizz.sshj.SSHClient
 import net.schmizz.sshj.sftp.SFTPClient
 import net.schmizz.sshj.transport.verification.PromiscuousVerifier
+import java.io.IOException
 
 class SFTPConnection(
     host: String,
@@ -15,7 +16,11 @@ class SFTPConnection(
     private val client: SFTPClient
 
     init {
-        ssh.loadKnownHosts()
+        try {
+            ssh.loadKnownHosts()
+        } catch (_: IOException) {
+            // No local known_hosts file available; rely on the configured host key verifier.
+        }
         ssh.addHostKeyVerifier(PromiscuousVerifier())
         ssh.connect(host, port)
         ssh.authPassword(username, password)

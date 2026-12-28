@@ -25,6 +25,7 @@ dependencies {
     testRuntimeOnly(libs.junit.platform.launcher)
 
     testImplementation(libs.assertk)
+    testImplementation(libs.sshd.sftp)
 }
 
 java {
