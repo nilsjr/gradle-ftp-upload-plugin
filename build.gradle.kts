@@ -13,7 +13,7 @@ plugins {
 }
 
 group = "de.nilsdruyen"
-version = "0.5.1"
+version = "1.0.0"
 
 dependencies {
     implementation(libs.hierynomusssh)
