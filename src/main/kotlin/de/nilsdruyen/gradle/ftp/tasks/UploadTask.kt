@@ -8,8 +8,10 @@ import org.gradle.api.DefaultTask
 import org.gradle.api.provider.Property
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 import java.io.File
 
+@DisableCachingByDefault
 abstract class UploadTask : DefaultTask() {
 
     @get:Input
@@ -17,7 +19,7 @@ abstract class UploadTask : DefaultTask() {
 
     @TaskAction
     fun run() {
-        println("\uD83D\uDE80 Welcome bro, you're using upload plugin v0.5.0")
+        println("\uD83D\uDE80 Welcome bro, you're using upload plugin v0.5.1")
         val ext = taskExtension.get()
         val root = File(ext.sourceDir)
         if (root.exists() && root.isDirectory) {

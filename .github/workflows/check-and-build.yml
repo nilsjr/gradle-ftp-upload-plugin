@@ -13,20 +13,22 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             -   name: Checkout sources
-                uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+                uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
             -   name: Generate and submit dependency graph
-                uses: gradle/actions/dependency-submission@d9c87d481d55275bb5441eef3fe0e46805f9ef70 # v3
+                uses: gradle/actions/dependency-submission@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
 
     detekt:
         name: Run detekt
         runs-on: ubuntu-latest
 
         steps:
-            -   uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
-            -   uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4
+            -   uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+            -   uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
                 with:
                     distribution: 'zulu'
                     java-version: '17'
+            -   name: Setup Gradle
+                uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
             -   name: Run detekt with ktlint
                 run: ./gradlew detekt ktlintCheck
 
@@ -35,11 +37,12 @@ jobs:
         runs-on: ubuntu-latest
 
         steps:
-            -   uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
-            -   uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4
+            -   uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+            -   uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
                 with:
                     distribution: 'zulu'
                     java-version: '17'
-
+            - name: Setup Gradle
+              uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
             -   name: Test and Build
                 run: ./gradlew build
