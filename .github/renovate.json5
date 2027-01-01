@@ -2,9 +2,9 @@
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   extends: [
     "config:best-practices",
-    ":dependencyDashboard",
     ":semanticCommits",
   ],
+  dependencyDashboard: false,
   timezone: "Europe/Berlin",
   schedule: ["before 5am on saturday"],
   labels: ["dependencies"],
@@ -35,11 +35,6 @@
       matchUpdateTypes: ["minor", "patch"],
       groupName: "all non-major dependencies",
       groupSlug: "all-minor-patch",
-    },
-    {
-      // Major updates require manual approval via the Dependency Dashboard.
-      matchUpdateTypes: ["major"],
-      dependencyDashboardApproval: true,
     },
   ],
 }
