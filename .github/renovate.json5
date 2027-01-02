@@ -1,40 +1,51 @@
 {
-  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
   extends: [
-    "config:best-practices",
-    ":semanticCommits",
+    'config:best-practices',
+    ':semanticCommits',
   ],
-  dependencyDashboard: false,
-  timezone: "Europe/Berlin",
-  schedule: ["before 5am on saturday"],
-  labels: ["dependencies"],
+  dependencyDashboard: {
+    enabled: false,
+  },
+  timezone: 'Europe/Berlin',
+  schedule: [
+    'before 5am on saturday',
+  ],
+  labels: [
+    'dependencies',
+  ],
   platformAutomerge: true,
-
-  // Keep the lockfile fresh and automerge those refreshes too.
   lockFileMaintenance: {
     enabled: true,
     automerge: true,
-    schedule: ["before 5am on saturday"],
+    schedule: [
+      'before 5am on saturday',
+    ],
   },
-
   packageRules: [
     {
-      groupName: "Kotlin and KSP",
+      groupName: 'Kotlin and KSP',
       matchPackageNames: [
-        "/^org.jetbrains.kotlin/",
-        "/^com.google.devtools.ksp/",
+        '/^org.jetbrains.kotlin/',
+        '/^com.google.devtools.ksp/',
       ],
     },
     {
-      // Automerge minor/patch (and pin/digest) once CI passes; majors stay manual.
-      matchUpdateTypes: ["minor", "patch", "pin", "digest"],
+      matchUpdateTypes: [
+        'minor',
+        'patch',
+        'pin',
+        'digest',
+      ],
       automerge: true,
     },
     {
-      // Bundle all non-major updates into a single PR to cut down on noise.
-      matchUpdateTypes: ["minor", "patch"],
-      groupName: "all non-major dependencies",
-      groupSlug: "all-minor-patch",
+      matchUpdateTypes: [
+        'minor',
+        'patch',
+      ],
+      groupName: 'all non-major dependencies',
+      groupSlug: 'all-minor-patch',
     },
   ],
 }
